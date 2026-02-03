@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A Playful Question 💫</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 28px 24px 32px;
+      width: min(420px, 92vw);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      margin: 20px 0;
+      min-height: 3em;
+    }
+
+    .buttons {
+      position: relative;
+      height: 64px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d8d;
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(255,77,141,0.35);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(255,77,141,0.45);
+    }
+
+    #noBtn {
+      position: absolute;
+      right: 0;
+      background: #444;
+      color: #eee;
+    }
+
+    .final {
+      display: none;
+      font-size: 1.2rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Quick Question 💭</h1>
+
+    <div id="question" class="question">
+      Are you in the mood for a fun, flirty evening with great vibes?
+    </div>
+
+    <div class="buttons" id="buttons">
+      <button id="yesBtn">Yes 😌</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="final" class="final">
+      I knew you’d say yes 😏  
+      Let’s make it a night full of laughs, music, and unforgettable energy ✨
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      "Do you enjoy playful teasing and inside jokes?",
+      "Are you open to a cozy night with good music and great chemistry?",
+      "Do you like surprises when the mood feels right?",
+      "Ready to say yes to a little adventure together?"
+    ];
+
+    let index = 0;
+
+    const questionEl = document.getElementById("question");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttons = document.getElementById("buttons");
+    const final = document.getElementById("final");
+
+    yesBtn.addEventListener("click", () => {
+      if (index < questions.length) {
+        questionEl.textContent = questions[index];
+        index++;
+      } else {
+        buttons.style.display = "none";
+        final.style.display = "block";
+      }
+    });
+
+    function moveNoButton() {
+      const maxX = buttons.clientWidth - noBtn.offsetWidth;
+      const maxY = buttons.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+  </script>
+</body>
+</html>
